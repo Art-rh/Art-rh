@@ -13,7 +13,7 @@
 <rect x="40" y="240" width="572.7" height="76" fill="#8FE3B8" fill-opacity=".1"/>
 <text x="48.0" y="295.0" font-family="IS" font-style="italic" font-size="62" fill="#8FE3B8" text-anchor="start" letter-spacing="-0.6">que rodam em produção.</text>
 <text x="48.0" y="356.0" font-family="Sora" font-style="normal" font-size="16" fill="#A9BDB6" text-anchor="start">Agentes de IA, automação e produto. TypeScript e Python,</text>
-<text x="48.0" y="382.0" font-family="Sora" font-style="normal" font-size="16" fill="#A9BDB6" text-anchor="start">do schema ao deploy — e quase sempre depois das 21h.</text>
+<text x="48.0" y="382.0" font-family="Sora" font-style="normal" font-size="16" fill="#A9BDB6" text-anchor="start">do schema ao deploy.</text>
 <rect x="650" y="128" width="502" height="270" rx="10" fill="#0A1815" stroke="#F4F2EC" stroke-opacity=".1"/><line x1="650" y1="162" x2="1152" y2="162" stroke="#F4F2EC" stroke-opacity=".07"/>
 <circle cx="670" cy="145" r="4.5" fill="#D9542B" fill-opacity=".75"/>
 <circle cx="686" cy="145" r="4.5" fill="#E8B04A" fill-opacity=".75"/>
