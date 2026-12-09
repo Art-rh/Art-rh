@@ -1,4 +1,8 @@
-"""Desenha os SVGs do README a partir de scripts/data.json, na identidade do arthurrangelh.com.br."""
+"""Desenha SVGs em assets/ a partir de scripts/data.json.
+
+O perfil público é o README.md. Este script não altera o README
+e não escreve o nome de repositório que não esteja em DISPLAY.
+"""
 import base64, io, json, os
 from datetime import date, datetime, timedelta, timezone
 from html import escape
@@ -19,23 +23,20 @@ C = dict(
     rust="#D9542B", rust2="#B03F1D", amber="#E8B04A", sky="#9AB8E8", sand="#C3BCAC",
 )
 
-# Nomes de repos privados que já são públicos no portfólio. O resto aparece como "projeto privado".
+# Só estes repositórios podem aparecer pelo nome. Qualquer outro entra sem slug.
 DISPLAY = {
     "Aetheria-OS": ("Aetheria OS", "produto próprio"),
     "AetherFinance": ("AetherFinance", "produto próprio"),
-    "ceclin-app": ("Ceclin — app do paciente", "cliente · healthtech"),
-    "ia-ceclin": ("IA Ceclin — agente de atendimento", "cliente · healthtech"),
-    "ia-ceclin-nest": ("IA Ceclin — serviço NestJS", "cliente · healthtech"),
-    "ia-ceclin-mcp": ("IA Ceclin — MCP server", "cliente · healthtech"),
-    "confirma-consultas": ("Confirma Consultas", "cliente · clínica"),
-    "confirma-consultas-chatwoot": ("Confirma Consultas — Chatwoot", "cliente · clínica"),
-    "portal-do-cliente": ("Portal do Cliente", "cliente · jurídico"),
+    "jitterbit-order-api": ("jitterbit-order-api", "open source"),
 }
 
 def label_for(repo):
-    if repo["name"] in DISPLAY:
-        return DISPLAY[repo["name"]]
-    return (repo["name"], "open source") if not repo["private"] else ("Projeto privado", "sob NDA")
+    known = DISPLAY.get(repo["name"])
+    if known:
+        return known
+    if repo["private"]:
+        return ("Projeto privado", "sob NDA")
+    return ("Repositório público", "open source")
 
 def n(v):
     return f"{v:,}".replace(",", ".")
@@ -140,7 +141,7 @@ def header():
     s.add(f'<rect x="40" y="240" width="{w2 + 26:.1f}" height="76" fill="{C["mint"]}" fill-opacity=".1"/>')
     s.text(48, 295, "que rodam em produção.", "serif-i", 62, C["mint"], spacing=-0.6)
     s.text(48, 356, "Agentes de IA, automação e produto. TypeScript e Python,", "sora", 16, C["sage"])
-    s.text(48, 382, "do schema ao deploy — e quase sempre depois das 21h.", "sora", 16, C["sage"])
+    s.text(48, 382, "do schema ao deploy.", "sora", 16, C["sage"])
     # terminal
     tx, ty, tw, th = 650, 128, 502, 270
     s.add(f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="10" fill="{C["green2"]}" stroke="{C["cream"]}" stroke-opacity=".1"/>'
@@ -232,7 +233,6 @@ def activity():
 
 # ───────────────────────── ritmo + linguagens ─────────────────────────
 WEEKDAY_PT = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"]
-WEEKDAY_PHRASE = ["às segundas", "às terças", "às quartas", "às quintas", "às sextas", "aos sábados", "aos domingos"]
 
 def rhythm():
     W, H = 1200, 480
@@ -242,10 +242,10 @@ def rhythm():
     by_lang = {k: [v, D["lang_colors"].get(k)] for k, v in D["lang_commits"].items()}
     tot = sum(v[0] for v in by_lang.values()) or 1
     langs = sorted(((k, v[0] * 100 / tot, v[1]) for k, v in by_lang.items()), key=lambda t: -t[1])
-    s = Svg(W, H, f"Ritmo: pico de commits às {ph}h e {WEEKDAY_PHRASE[pw]}. Linguagens por commit: "
+    s = Svg(W, H, "Ritmo de commits por hora, por dia da semana e linguagens: "
                   + ", ".join(f"{k} {p:.0f}%" for k, p, _ in langs))
     panel(s, C["paper"], "rc")
-    heading(s, 60, "02 — RITMO", f"Rendo mais às {ph}h, ", f"principalmente {WEEKDAY_PHRASE[pw]}.",
+    heading(s, 60, "02 — RITMO", "Commits por hora ", "e por dia da semana.",
             C["rust2"], C["ink"], C["green"])
     # por hora
     bx, by, bw, bh = 48, 330, 640, 150
@@ -317,7 +317,7 @@ def now_panel():
         if r["private"]:
             pill(s, W - 48 - width("PRIVADO", "mono", 9.5, 1.2) - 20, y + 19, "PRIVADO", C["mute"], 9.5)
         s.add(f'<line x1="48" y1="{y+rowh-4}" x2="{W-48}" y2="{y+rowh-4}" stroke="{C["cream"]}" stroke-opacity=".06"/>')
-    s.text(48, H - 26, "repos de clientes aparecem só com o nome já público no portfólio — o código fica privado.",
+    s.text(48, H - 26, "repositório fora da lista pública aparece sem o nome.",
            "mono", 10.5, C["mute"], spacing=0.6)
     s.add("</g>")
     s.save("now.svg")

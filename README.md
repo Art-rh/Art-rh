@@ -1,24 +1,30 @@
-<a href="https://arthurrangelh.com.br/">
-  <img src="./assets/header.svg" width="100%" alt="Arthur Rangel — engenheiro de software full-stack. Construo sistemas que rodam em produção." />
-</a>
+# Arthur Rangel
 
-<img src="./assets/activity.svg" width="100%" alt="Atividade de commits nos últimos 12 meses, incluindo repositórios privados." />
+Engenheiro de software · backend, full-stack e agentes de IA · Rio de Janeiro
 
-<img src="./assets/rhythm.svg" width="100%" alt="Ritmo de trabalho: commits por hora do dia, por dia da semana e linguagens por commit." />
+Projeto e coloco em produção sistemas que atendem, agendam e organizam a operação de empresas: APIs, integrações e agentes de IA que conversam com clientes e executam tarefas de ponta a ponta.
 
-<img src="./assets/now.svg" width="100%" alt="Projetos com mais commits nos últimos 30 dias." />
+[Portfólio](https://arthurrangelh.com.br) · [LinkedIn](https://www.linkedin.com/in/arthur-rangelr) · [contato@arthurrangelh.com.br](mailto:contato@arthurrangelh.com.br)
 
-<img src="./assets/stack.svg" width="100%" alt="Stack em produção — Produto: TypeScript, Next.js, React, React Native, Expo, Tailwind. Back-end: NestJS, Node.js, Python, FastAPI, Redis, BullMQ. Dados e infra: PostgreSQL, Supabase, AWS S3, Docker. IA e automação: LangGraph, LangChain, RAG, MCP, n8n, Chatwoot, HubSpot." />
+---
 
-<a href="https://arthurrangelh.com.br/">
-  <img src="./assets/footer.svg" width="100%" alt="Código, arquitetura ou um problema cabeludo? Me chama — arthurrangelh.com.br" />
-</a>
+### O que eu faço
 
-<p align="center">
-  <a href="https://arthurrangelh.com.br/"><code>arthurrangelh.com.br</code></a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/arthur-rangelr/"><code>linkedin</code></a> &nbsp;·&nbsp;
-  <a href="https://x.com/Artreasure_"><code>x.com/Artreasure_</code></a> &nbsp;·&nbsp;
-  <a href="mailto:contato@arthurrangelh.com.br"><code>contato@arthurrangelh.com.br</code></a>
-</p>
+- **Agentes de IA e atendimento** — assistentes em WhatsApp com LangGraph/LangChain, integrados a agenda, CRM e sistemas de gestão, com passagem para atendimento humano.
+- **Backend e integrações** — APIs em TypeScript (NestJS, Node.js) e Python (FastAPI), filas com Redis/BullMQ, webhooks e sincronização entre sistemas.
+- **Produto full-stack** — aplicações web e mobile com Next.js, React e React Native/Expo, do modelo de dados ao deploy.
+- **Infraestrutura** — Docker, Docker Swarm e Traefik, PostgreSQL e armazenamento em S3.
 
-<p align="center"><sub>painéis gerados a partir da API do GitHub · <a href="./scripts">scripts/</a></sub></p>
+### Projetos
+
+| Projeto | O que é | Stack |
+|---|---|---|
+| [jitterbit-order-api](https://github.com/Art-rh/jitterbit-order-api) | API REST de pedidos com autenticação JWT e documentação Swagger | Node.js, Express, SQLite |
+
+### Como eu trabalho
+
+Começo pelo processo antes da ferramenta: entendo onde a operação perde tempo, desenho o fluxo e só então automatizo. Entrego com deploy, monitoramento e documentação para o sistema continuar rodando depois da entrega.
+
+---
+
+<sub>Rio de Janeiro · disponível para projetos</sub>
